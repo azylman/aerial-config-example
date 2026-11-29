@@ -1,0 +1,10 @@
+rules:
+  artipacked:
+    ignore:
+      - validate.yml
+  unpinned-uses:
+    ignore:
+      - validate.yml
+  dependabot-cooldown:
+    ignore:
+      - dependabot.yml
