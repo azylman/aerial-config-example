@@ -1,0 +1,15 @@
+# ==============================================================================
+# Transcripts Configuration (services/transcripts/transcripts.yaml)
+# ==============================================================================
+
+port: "4030"
+stack: "aerial"
+
+auth:
+  enabled: true
+
+eri_llm_url: "http://eri.aerial/internal/llm"
+nats_url: "nats://nats.aerial:4222"
+
+summarizer:
+  enabled: false

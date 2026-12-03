@@ -11,6 +11,7 @@ system_channel_id: ""
 eri_url: "http://eri.aerial"
 vanadis_url: "http://vanadis.aerial"
 haro_url: "http://haro.aerial"
+restate_url: "http://restate.aerial:8080"
 nats_url: "nats://nats.aerial:4222"
 
 auto_update_pr_authors: []
