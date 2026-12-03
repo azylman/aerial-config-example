@@ -9,3 +9,4 @@ restate_ingress_url: "http://restate.aerial:8080"
 
 vanadis_restate:
   github_owner: "your-github-username"
+  github_credential: pat
