@@ -46,6 +46,10 @@ spec:
   timeout: 5m
   wait: false
   postBuild:
+    # Non-empty substitute ensures Flux kustomize-controller runs envsubst on
+    # ${TAG_*:=latest} defaults even before ConfigMap/aerial-image-tags exists.
+    substitute:
+      INFISICAL_PROJECT_SLUG: aerial
     # AERIAL_CONFIG_REPO_URL is automatically populated in ConfigMap/aerial-image-tags
     # by Job/infisical-bootstrap from GitRepository/flux-system during cluster bootstrap.
     substituteFrom:
