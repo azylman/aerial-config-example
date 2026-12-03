@@ -7,6 +7,7 @@ port: "8080"
 eri_url: "http://eri.aerial"
 nats_url: "nats://nats.aerial:4222"
 coven_url: "http://coven.aerial"
+google_mcp_url: "http://google-mcp.aerial/mcp"
 
 default_discord_channel: "prospera"
 callback_window_minutes: 10080
