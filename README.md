@@ -49,6 +49,8 @@ aerial-config-example/
 │   ├── services.yaml             # External service cards and application links
 │   ├── widgets.yaml              # Top-level search, weather, and system resource widgets
 │   └── settings.yaml             # Layout column grids, theme, and color styling
+├── clusters/default/             # Flux bootstrap path; its Kustomization applies k8s/
+│   └── aerial-config.yaml
 ├── k8s/                          # Kubernetes manifests and Flux GitOps overrides
 │   ├── kustomization.yaml        # Kustomization referencing cluster-overrides.yaml and homepage ConfigMaps
 │   └── cluster-overrides.yaml    # Flux GitRepositories and Kustomizations for aerial and aerial-config
@@ -131,6 +133,10 @@ Instead, use `k8s/cluster-overrides.yaml`. Flux CD evaluates `Kustomization/aeri
   - **`ambient_wake_threshold`**: Confidence threshold (0.0 to 1.0) for ambient messages to wake Aerial (default: 0.80).
 - **`mcp_servers`**: Remote Model Context Protocol (MCP) server endpoints reachable over the internal cluster mesh.
 
+### Synapse Configuration (`services/synapse/synapse.yaml`)
+- **`bots`**: Required. The Discord bots synapse runs, keyed by agent name. A single-bot install lists only `aerial` with `default_owner: true`. The `aerial` token comes from env `DISCORD_TOKEN`, which the base synapse Deployment maps from the `DISCORD_BOT_TOKEN` secret key, so `DISCORD_BOT_TOKEN` is the only Discord secret you set.
+- **`system_channel_id`**: Discord channel Snowflake ID for synapse alerts. It must be the numeric ID; synapse does not read `system_channel` from `config.yaml`.
+
 ### 2. Persona & Modular Rules (`rules/`)
 Rules are organized into modular categories (`rules/common/`, `rules/persona/`, `rules/discord/`) and automatically concatenated and synchronized into context. Keep each file under 22.5 KB (23,040 bytes).
 
@@ -196,6 +202,7 @@ If you prefer to customize `config.yaml` and `rules/` before bootstrapping:
 
 2. **Configure your options**:
    - Update `config.yaml` with your preferred models, admin users, and channel policies.
+   - Set `system_channel_id` in `services/synapse/synapse.yaml` to your alert channel's Snowflake ID.
    - Adjust `rules/` with your preferred persona, communication style, and identity guidelines.
    - Add any desired channel instructions in `channels/`.
    - Customize `homepage/` dashboard services, bookmarks, and widgets.
@@ -217,7 +224,7 @@ If you prefer to customize `config.yaml` and `rules/` before bootstrapping:
        --owner=<github-user-or-org> \
        --repository=<your-private-config-repo> \
        --branch=main \
-       --path=k8s \
+       --path=clusters/default \
        --personal
      ```
    - Flux bootstraps and reconciles this repository, which stages `aerial-operators` and `aerial-core` from upstream `azylman/aerial`.

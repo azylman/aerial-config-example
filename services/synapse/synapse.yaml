@@ -2,15 +2,19 @@
 # Synapse Configuration (services/synapse/synapse.yaml)
 # ==============================================================================
 
-bot_id: "aerial"
-default_owner: true
+# Required: the Discord bots synapse runs. A single-bot install lists just one.
+# The token for "aerial" comes from env DISCORD_TOKEN, which the base synapse
+# Deployment maps from the DISCORD_BOT_TOKEN secret key.
+bots:
+  aerial:
+    default_owner: true
 
 port: "4020"
+# Discord channel snowflake (numeric ID, not a channel name) for alerts.
+# Synapse does not fall back to system_channel in config.yaml.
 system_channel_id: ""
 
 eri_url: "http://eri.aerial"
-vanadis_url: "http://vanadis.aerial"
-haro_url: "http://haro.aerial"
 restate_url: "http://restate.aerial:8080"
 nats_url: "nats://nats.aerial:4222"
 
