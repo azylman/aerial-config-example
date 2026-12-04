@@ -50,8 +50,9 @@ spec:
     # ${TAG_*:=latest} defaults even before ConfigMap/aerial-image-tags exists.
     substitute:
       INFISICAL_PROJECT_SLUG: aerial
-    # AERIAL_CONFIG_REPO_URL is automatically populated in ConfigMap/aerial-image-tags
-    # by Job/infisical-bootstrap from GitRepository/flux-system during cluster bootstrap.
+      AERIAL_CONFIG_REPO_URL: "https://github.com/your-github-username/aerial-config.git"
+    # scripts/quickstart.sh substitutes AERIAL_CONFIG_REPO_URL with the user's repository URL
+    # during bootstrap (and Job/infisical-bootstrap also mirrors it in ConfigMap/aerial-image-tags).
     substituteFrom:
     - kind: ConfigMap
       name: aerial-image-tags
