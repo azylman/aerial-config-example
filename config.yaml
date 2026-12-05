@@ -5,13 +5,13 @@
 
 # 1. Agent Model & Runtime Options
 # Primary high-effort model for multi-step reasoning, coding, and complex tasks
-model: "gemini-3.8-flash-high"
+model: "gemini-4-neon-medium"
 
 # Medium-effort model for standard tasks and single-PR execution
-medium_effort_model: "gemini-3.8-flash-medium"
+medium_effort_model: "gemini-4-neon-low"
 
 # Low-effort model for ambient classification, triage, and background routines
-low_effort_model: "gemini-3.8-flash-low"
+low_effort_model: "gemini-4-hydrogen-medium"
 
 # Timezone for scheduled cron routines and timestamp rendering
 timezone: "America/Los_Angeles"
