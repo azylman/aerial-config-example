@@ -53,7 +53,6 @@ admin_users:
 #
 # Ambient Classification (for wake_mode: classifier):
 #   - ambient_wake_threshold: Confidence score threshold (0.0 to 1.0) to wake Aerial (default: 0.80).
-#   - ambient_wake_prompt: Custom criteria/directive for the ambient relevance classifier.
 #   - ignore_bots: Ignore messages from bot accounts (default: true).
 channels:
   # The 'default' block is REQUIRED and acts as the fallback for all channels.
@@ -67,7 +66,6 @@ channels:
     wake_mode: classifier
     ignore_bots: true
     ambient_wake_threshold: 0.80
-    ambient_wake_prompt: "Determine whether the target message is relevant to Aerial and warrants waking up and responding, based on recent channel context."
 
   # Example channel with mention-only wake:
   lounge:
