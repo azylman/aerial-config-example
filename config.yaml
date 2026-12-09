@@ -39,11 +39,13 @@ admin_users:
 # 5. Channel Policies & Interaction Modes
 # Configure interaction mode and sensitivity per Discord channel.
 # Lookup order: Channel Snowflake ID -> Channel Name (without '#') -> default.
+# Default-deny policy: all unlisted channels are ignored by default (channels.default.mode: ignore).
+# During onboarding, the Setup Wizard enables the user's configured channel in mode: channel with wake_mode: mention.
 #
 # Available Modes (mode):
-#   - channel: Messages are evaluated directly in-channel without threads (default in this template).
+#   - channel: Messages are evaluated directly in-channel without threads.
 #   - threads: Direct mentions or messages spawn/route to a Discord thread.
-#   - ignore (or disabled): Channel is completely ignored by Aerial.
+#   - ignore (or disabled): Channel is completely ignored by Aerial (default-deny fallback in this template).
 #
 # Available Wake Modes (wake_mode):
 #   - classifier: Direct mentions, direct replies, and ambient relevance scoring via the low-effort model.
@@ -55,12 +57,11 @@ admin_users:
 #   - ambient_wake_threshold: Confidence score threshold (0.0 to 1.0) to wake Aerial (default: 0.80).
 #   - ignore_bots: Ignore messages from bot accounts (default: true).
 channels:
-  # The 'default' block is REQUIRED and acts as the fallback for all channels.
-  # Responds directly in-channel when @mentioned or replied to.
+  # The 'default' block is REQUIRED and acts as the fallback for all unlisted channels.
+  # Default-deny: all unlisted channels are ignored; the Setup Wizard enables your configured channel
+  # with mode: channel and wake_mode: mention.
   default:
-    mode: channel
-    wake_mode: mention
-    ignore_bots: true
+    mode: ignore
 
   # Example channel-specific override for in-channel direct interaction with classifier:
   general:
