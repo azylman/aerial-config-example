@@ -57,10 +57,9 @@ admin_users:
 #   - ignore_bots: Ignore messages from bot accounts (default: true).
 channels:
   # The 'default' block is REQUIRED and acts as the fallback for all channels.
+  # Default-deny allowlist: all unlisted channels are ignored by default.
   default:
-    mode: threads
-    ignore_bots: true
-    ambient_wake_threshold: 0.80
+    mode: ignore
 
   # Example channel-specific override for in-channel direct interaction with classifier:
   general:
