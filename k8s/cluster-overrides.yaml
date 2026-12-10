@@ -49,6 +49,12 @@ spec:
     substitute:
       INFISICAL_PROJECT_SLUG: aerial
     substituteFrom:
+      # setup-wizard pins GitRepository/aerial (ref.commit), AERIAL_CORE_REF, and
+      # k8s/core-pin.yaml (ConfigMap/aerial-core-pin) at provision time so core upgrades
+      # stay opt-in while user repos auto-deploy via ConfigMap/aerial-image-tags.
+      - kind: ConfigMap
+        name: aerial-core-pin
+        optional: true
       - kind: ConfigMap
         name: aerial-image-tags
         optional: true
@@ -100,6 +106,12 @@ spec:
     # scripts/quickstart.sh substitutes AERIAL_CONFIG_REPO_URL with the user's repository URL
     # during bootstrap (and Job/infisical-bootstrap also mirrors it in ConfigMap/aerial-image-tags).
     substituteFrom:
+    # setup-wizard pins GitRepository/aerial (ref.commit), AERIAL_CORE_REF, and
+    # k8s/core-pin.yaml (ConfigMap/aerial-core-pin) at provision time so core upgrades
+    # stay opt-in while user repos auto-deploy via ConfigMap/aerial-image-tags.
+    - kind: ConfigMap
+      name: aerial-core-pin
+      optional: true
     - kind: ConfigMap
       name: aerial-image-tags
       optional: true
