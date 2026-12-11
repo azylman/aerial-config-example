@@ -19,3 +19,7 @@ restate_url: "http://restate.aerial:8080"
 nats_url: "nats://nats.aerial:4222"
 
 auto_update_pr_authors: []
+
+# setup-wizard populates github_owner, github_app_id,
+# github_app_installation_id, and system_channel_id during first-boot bootstrap.
+github_owner: "your-github-username"
