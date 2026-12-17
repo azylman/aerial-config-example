@@ -12,6 +12,7 @@ rules_dir: "/share/aerial-config/rules"
 config_repo_owner: "example-user"
 config_repo_name: "aerial-config"
 ollama:
-  base_url: "http://senses.aerial"
-  model: "bge-small-en-v1.5"
+  base_url: "http://embeddings.aerial"
+  model: "BAAI/bge-small-en-v1.5"
+  api_format: "openai"
   num_ctx: 512
