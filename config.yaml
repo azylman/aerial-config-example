@@ -21,6 +21,8 @@ timezone: "America/Los_Angeles"
 system_channel: "aerial-dev"
 
 # 3. Core Microservices (*.aerial Cluster CoreDNS)
+transcripts:
+  indexer_url: "http://transcripts.aerial"
 synapse_url: "http://synapse.aerial"
 vanadis_url: "http://vanadis.aerial"
 haro_url: "http://haro.aerial"
@@ -92,12 +94,19 @@ mcp_servers:
     docket:
       serverUrl: "http://docket-mcp.aerial/mcp"
     github:
-      serverUrl: "http://github-mcp.aerial/mcp"
-      headers:
-        Authorization: "Bearer ${GITHUB_PAT}"
+      serverUrl: "http://egress-proxy.aerial:4029/internal/github-mcp/"
   discord:
     kubernetes:
       serverUrl: "http://kubernetes-mcp.aerial/mcp"
+    infisical:
+      serverUrl: "http://infisical-mcp.aerial/mcp/"
+      requireApprovalTools:
+        - "delete-secret"
+      disabledTools:
+        - "create-environment"
+        - "create-folder"
+        - "create-project"
+        - "invite-members-to-project"
     discord:
       serverUrl: "http://discord-mcp.aerial/mcp"
     victoriametrics:
