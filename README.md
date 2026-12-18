@@ -230,3 +230,5 @@ If you prefer to customize `config.yaml` and `rules/` before bootstrapping:
    - Flux bootstraps and reconciles this repository, which stages `aerial-operators` and `aerial-core` from upstream `azylman/aerial`.
    - In-cluster `Job/infisical-bootstrap` automatically initializes Infisical, derives `AERIAL_CONFIG_REPO_URL` directly from `GitRepository/flux-system`, creates `Secret/infisical-universal-auth`, and imports your bootstrap secrets without requiring the Infisical CLI on the host.
    - When updates are pushed to your repository, Kubernetes `git-sync` sidecars and Flux CD automatically pull and hot-reload changes seamlessly!
+
+<!-- clean-vm-turnup-e2e-test -->
