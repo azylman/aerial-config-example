@@ -109,6 +109,25 @@ mcp_servers:
         - "invite-members-to-project"
     discord:
       serverUrl: "http://discord-mcp.aerial/mcp"
+      requireApprovalTools:
+        - "discord_delete_message"
+      enabledTools:
+        - "discord_list_servers"
+        - "discord_get_server_info"
+        - "discord_get_forum_post"
+        - "discord_search_messages"
+        - "discord_delete_message"
+      instructions: |
+        Discord read/admin tools. Guild, channel, and message IDs are numeric snowflake strings: get guild IDs from discord_list_servers, then channel IDs from discord_get_server_info; message IDs come from discord_search_messages.
+        - discord_search_messages returns total_results, returned_count, offset, and has_more; while has_more is true, repeat the call with offset increased by returned_count.
+        - Delete tools (messages, channels, categories, forum posts, webhooks) are irreversible; confirm the target ID before calling.
+        - Replies to the current conversation are delivered automatically at the end of the turn, so put the reply in your final answer. Never use discord_send, discord_reply_to_forum, discord_send_webhook_message, or discord_create_forum_post to answer the user; they post directly or publicly.
+      responseFilters:
+        discord_search_messages: |
+          def btn: ((.label // "") | gsub("^\\s+|\\s+$"; "")) as $l | ((.url // "") | gsub("^\\s+|\\s+$"; "")) as $u | if $l != "" and $u != "" then "[\($l)](\($u))" elif $l != "" then "[\($l)]" elif $u != "" then $u else "" end;
+          def comp: if .accessory != null then ([(.components // [])[] | comp | select(. != "")] | join("\n")) as $c | (.accessory | btn) as $b | if $c != "" and $b != "" then "\($c) \($b)" elif $c != "" then $c else $b end else ((.content // "") | gsub("^\\s+|\\s+$"; "")) as $txt | ([(.components // [])[] | comp | select(. != "")] | join("\n")) as $ch | btn as $b | ([$txt, $ch] | map(select(. != ""))) as $p | if $b != "" and ($p | length) == 0 then $b elif $b != "" then ($p[:-1] + ["\($p[-1]) \($b)"]) | join("\n") else $p | join("\n") end end;
+          def proj: if (.author | type) == "string" then . else ((.author.username // "") | gsub("^\\s+|\\s+$"; "")) as $u | ((.author.global_name // "") | gsub("^\\s+|\\s+$"; "")) as $g | {id: .id, timestamp: .timestamp, channel_id: .channel_id, author: (if $g != "" and ($g | ascii_downcase) != ($u | ascii_downcase) then (if $u != "" then "\($g) (\($u))" else $g end) else $u end), author_id: .author.id, content: (if ((.content // "") | gsub("^\\s+|\\s+$"; "")) == "" and ((.components // []) | length) > 0 then ([.components[] | comp | select(. != "")] | join("\n")) else .content end)} | if (.author_id // "") == "" then del(.author_id) else . end end;
+          [(.messages // [])[] | if type == "array" then ((map(select(.hit == true))) as $h | if ($h | length) > 0 then $h[] else .[] end) else . end | proj] as $m | ([($args.offset // 0), 0] | max) as $off | ([(.total_results // 0), ($m | length)] | max) as $tot | {total_results: $tot, returned_count: ($m | length), offset: $off, has_more: ($tot > ($off + ($m | length))), messages: $m}
     victoriametrics:
       serverUrl: "http://victoriametrics-mcp.aerial/mcp"
     victorialogs:
