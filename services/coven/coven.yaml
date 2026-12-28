@@ -9,7 +9,6 @@ pr_register_url: "http://synapse.aerial/internal/pr/register"
 nats_url: "nats://nats.aerial:4222"
 custom_skills_dir: "/share/aerial-config/custom-skills"
 rules_dir: "/share/aerial-config/rules"
-config_repo_owner: "example-user"
 config_repo_name: "aerial-config"
 ollama:
   base_url: "http://embeddings.aerial"
