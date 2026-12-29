@@ -88,18 +88,18 @@ channels:
 mcp_servers:
   common:
     memory:
-      serverUrl: "http://coven.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/memory"
     scheduler:
-      serverUrl: "http://haro.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/scheduler"
     docket:
-      serverUrl: "http://docket-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/docket"
     github:
-      serverUrl: "http://egress-proxy.aerial:4029/internal/github-mcp/"
+      serverUrl: "http://agentgateway.aerial:3000/github"
   discord:
     kubernetes:
-      serverUrl: "http://kubernetes-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/kubernetes"
     infisical:
-      serverUrl: "http://infisical-mcp.aerial/mcp/"
+      serverUrl: "http://agentgateway.aerial:3000/infisical"
       requireApprovalTools:
         - "delete-secret"
       disabledTools:
@@ -108,7 +108,7 @@ mcp_servers:
         - "create-project"
         - "invite-members-to-project"
     discord:
-      serverUrl: "http://discord-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/discord"
       requireApprovalTools:
         - "discord_delete_message"
       enabledTools:
@@ -129,12 +129,12 @@ mcp_servers:
           def proj: if (.author | type) == "string" then . else ((.author.username // "") | gsub("^\\s+|\\s+$"; "")) as $u | ((.author.global_name // "") | gsub("^\\s+|\\s+$"; "")) as $g | {id: .id, timestamp: .timestamp, channel_id: .channel_id, author: (if $g != "" and ($g | ascii_downcase) != ($u | ascii_downcase) then (if $u != "" then "\($g) (\($u))" else $g end) else $u end), author_id: .author.id, content: (if ((.content // "") | gsub("^\\s+|\\s+$"; "")) == "" and ((.components // []) | length) > 0 then ([.components[] | comp | select(. != "")] | join("\n")) else .content end)} | if (.author_id // "") == "" then del(.author_id) else . end end;
           [(.messages // [])[] | if type == "array" then ((map(select(.hit == true))) as $h | if ($h | length) > 0 then $h[] else .[] end) else . end | proj] as $m | ([($args.offset // 0), 0] | max) as $off | ([(.total_results // 0), ($m | length)] | max) as $tot | {total_results: $tot, returned_count: ($m | length), offset: $off, has_more: ($tot > ($off + ($m | length))), messages: $m}
     victoriametrics:
-      serverUrl: "http://victoriametrics-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/victoriametrics"
     victorialogs:
-      serverUrl: "http://victorialogs-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/victorialogs"
     victoriatraces:
-      serverUrl: "http://victoriatraces-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/victoriatraces"
     kernel:
-      serverUrl: "http://kernel-mcp.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/kernel"
     vanadis:
-      serverUrl: "http://vanadis.aerial/mcp"
+      serverUrl: "http://agentgateway.aerial:3000/vanadis"
